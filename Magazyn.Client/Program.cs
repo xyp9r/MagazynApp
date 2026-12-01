@@ -1,4 +1,5 @@
 ﻿using Magazyn.Client.Services;
+using Magazyn.Client.UI;
 
 var baseUrl = args.Length > 0
     ? args[0]
@@ -17,7 +18,7 @@ while (true)
     Console.WriteLine();
     Console.WriteLine("--- MENU GŁÓWNE ---");
     Console.WriteLine("1. Sprawdź połączenie z serwerem");
-    Console.WriteLine("2. Zarządzanie materiałami (wkrótce)");
+    Console.WriteLine("2. Zarządzanie materiałami");
     Console.WriteLine("3. Zarządzanie zamówieniami (wkrótce)");
     Console.WriteLine("0. Wyjście");
     Console.Write("Wybór: ");
@@ -30,7 +31,7 @@ while (true)
             Console.WriteLine(check.IsSuccess ? $"Serwer odpowiada: {check.Data}" : check.ErrorMessage);
             break;
         case "2":
-            Console.WriteLine("Moduł materiałów zostanie dodany w gałęzi feature/client-materials.");
+            await MaterialsMenu.RunAsync(api);
             break;
         case "3":
             Console.WriteLine("Moduł zamówień zostanie dodany w gałęzi feature/client-orders.");
