@@ -47,4 +47,20 @@ public static class ConsoleHelpers
             Console.WriteLine($"{m.Id,-4} | {m.Name,-24} | {m.Unit,-6} | {m.Quantity,8} | {m.MinQuantity,8} | {status,-8}");
         }
     }
+
+    public static void PrintOrders(IReadOnlyCollection<OrderDto> items)
+    {
+        if (items.Count == 0)
+        {
+            Console.WriteLine("(brak zamówień)");
+            return;
+        }
+
+        Console.WriteLine($"{"Id",-4} | {"Mat.Id",-7} | {"Ilość",8} | {"Status",-14} | {"Utworzono",-19}");
+        Console.WriteLine(new string('-', 62));
+        foreach (var o in items)
+        {
+            Console.WriteLine($"{o.Id,-4} | {o.MaterialId,-7} | {o.Quantity,8} | {o.Status,-14} | {o.CreatedAt:yyyy-MM-dd HH:mm:ss}");
+        }
+    }
 }

@@ -57,6 +57,18 @@ public class ApiClient : IDisposable
     public Task<ApiResult<bool>> DeleteMaterialAsync(int id) =>
         DeleteAsync($"api/materials/{id}");
 
+    public Task<ApiResult<List<OrderDto>>> GetOrdersAsync() =>
+        GetAsync<List<OrderDto>>("api/orders");
+
+    public Task<ApiResult<OrderDto>> CreateOrderAsync(OrderRequest request) =>
+        PostAsync<OrderRequest, OrderDto>("api/orders", request);
+
+    public Task<ApiResult<OrderDto>> UpdateOrderStatusAsync(int id, string status) =>
+        PutAsync<OrderStatusRequest, OrderDto>($"api/orders/{id}/status", new OrderStatusRequest(status));
+
+    public Task<ApiResult<bool>> DeleteOrderAsync(int id) =>
+        DeleteAsync($"api/orders/{id}");
+
     protected async Task<ApiResult<T>> GetAsync<T>(string path) =>
         await SendAsync<T>(() => _http.GetAsync(path));
 
