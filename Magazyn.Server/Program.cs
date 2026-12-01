@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Magazyn.Server.Data;
+using Magazyn.Server.Endpoints;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,6 +39,8 @@ using (var scope = app.Services.CreateScope())
 
 // Prosty endpoint sprawdzający, czy serwer działa.
 app.MapGet("/", () => "Magazyn.Server działa");
+
+app.MapMaterialsEndpoints();
 
 app.Run();
 
