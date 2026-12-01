@@ -1,0 +1,29 @@
+name: CI (.NET Build & Test)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Przywrócenie zależności
+        run: dotnet restore MagazynApp.sln
+
+      - name: Budowanie rozwiązania
+        run: dotnet build MagazynApp.sln --no-restore --configuration Release
+
+      - name: Testy integracyjne
+        run: dotnet test MagazynApp.sln --no-build --configuration Release --verbosity normal
