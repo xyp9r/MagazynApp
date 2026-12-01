@@ -19,7 +19,7 @@ while (true)
     Console.WriteLine("--- MENU GŁÓWNE ---");
     Console.WriteLine("1. Sprawdź połączenie z serwerem");
     Console.WriteLine("2. Zarządzanie materiałami");
-    Console.WriteLine("3. Zarządzanie zamówieniami (wkrótce)");
+    Console.WriteLine("3. Zarządzanie zamówieniami");
     Console.WriteLine("0. Wyjście");
     Console.Write("Wybór: ");
 
@@ -34,7 +34,7 @@ while (true)
             await MaterialsMenu.RunAsync(api);
             break;
         case "3":
-            Console.WriteLine("Moduł zamówień zostanie dodany w gałęzi feature/client-orders.");
+            await OrdersMenu.RunAsync(api);
             break;
         case "0":
             return;
