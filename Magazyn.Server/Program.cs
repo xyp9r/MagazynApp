@@ -41,6 +41,7 @@ using (var scope = app.Services.CreateScope())
 app.MapGet("/", () => "Magazyn.Server działa");
 
 app.MapMaterialsEndpoints();
+app.MapOrdersEndpoints();
 
 app.Run();
 
