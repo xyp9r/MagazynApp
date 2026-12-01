@@ -7,7 +7,7 @@ var baseUrl = args.Length > 0
 
 using var api = new ApiClient(baseUrl);
 
-Console.WriteLine("=== MagazynApp v1.0 – Klient konsolowy ===");
+Console.WriteLine("=== MagazynApp v1.0 – System Zarządzania Zasobami (klient konsolowy) ===");
 Console.WriteLine($"Łączenie z serwerem: {baseUrl}...");
 
 var health = await api.CheckHealthAsync();
