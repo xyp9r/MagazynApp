@@ -39,6 +39,24 @@ public class ApiClient : IDisposable
         }
     }
 
+    public Task<ApiResult<List<MaterialDto>>> GetMaterialsAsync() =>
+        GetAsync<List<MaterialDto>>("api/materials");
+
+    public Task<ApiResult<MaterialDto>> GetMaterialAsync(int id) =>
+        GetAsync<MaterialDto>($"api/materials/{id}");
+
+    public Task<ApiResult<List<MaterialDto>>> GetLowMaterialsAsync() =>
+        GetAsync<List<MaterialDto>>("api/materials/low");
+
+    public Task<ApiResult<MaterialDto>> CreateMaterialAsync(MaterialRequest request) =>
+        PostAsync<MaterialRequest, MaterialDto>("api/materials", request);
+
+    public Task<ApiResult<MaterialDto>> UpdateMaterialAsync(int id, MaterialRequest request) =>
+        PutAsync<MaterialRequest, MaterialDto>($"api/materials/{id}", request);
+
+    public Task<ApiResult<bool>> DeleteMaterialAsync(int id) =>
+        DeleteAsync($"api/materials/{id}");
+
     protected async Task<ApiResult<T>> GetAsync<T>(string path) =>
         await SendAsync<T>(() => _http.GetAsync(path));
 
