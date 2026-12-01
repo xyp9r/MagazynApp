@@ -20,6 +20,7 @@ while (true)
     Console.WriteLine("1. Sprawdź połączenie z serwerem");
     Console.WriteLine("2. Zarządzanie materiałami");
     Console.WriteLine("3. Zarządzanie zamówieniami");
+    Console.WriteLine("4. Raport niskich stanów");
     Console.WriteLine("0. Wyjście");
     Console.Write("Wybór: ");
 
@@ -35,6 +36,22 @@ while (true)
             break;
         case "3":
             await OrdersMenu.RunAsync(api);
+            break;
+        case "4":
+            var low = await api.GetLowMaterialsAsync();
+            if (!low.IsSuccess)
+            {
+                Console.WriteLine(low.ErrorMessage);
+            }
+            else if (low.Data!.Count == 0)
+            {
+                Console.WriteLine("Wszystkie materiały mają wystarczający stan.");
+            }
+            else
+            {
+                Console.WriteLine("--- RAPORT NISKICH STANÓW ---");
+                ConsoleHelpers.PrintMaterials(low.Data);
+            }
             break;
         case "0":
             return;
